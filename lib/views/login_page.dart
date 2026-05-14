@@ -75,7 +75,7 @@ class _LoginPageState extends State<LoginPage> {
               const SizedBox(height: 5,), 
               TextField(
                 controller: _passwordController,
-                obscureText: true,
+                obscureText: _isPasswordHidden,
                 decoration: InputDecoration(
                   label: Text('Password'), 
                   suffixIcon: IconButton(

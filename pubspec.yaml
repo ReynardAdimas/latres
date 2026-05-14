@@ -7,7 +7,6 @@ environment:
   sdk: ^3.11.0
 
 dependencies:
-  crypto: ^3.0.7
   http: ^1.6.0
   shared_preferences: ^2.5.3 
   hive: ^2.2.3 
