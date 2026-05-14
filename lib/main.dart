@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:latres/service/auth_service.dart';
 import 'package:latres/views/login_page.dart';
+import 'package:latres/views/main_page.dart';
 import 'models/cart_hive.dart';
 
 void main() async {
@@ -8,17 +10,19 @@ void main() async {
   await Hive.initFlutter(); 
   Hive.registerAdapter(CartHiveAdapter()); 
   await Hive.openBox<CartHive>('cart');
-  runApp(const MainApp());
+  final isLoggedIn = await AuthService.isLoggedIn();
+  runApp(MainApp(isLoggedIn: isLoggedIn));
 }
 
 class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+  final bool isLoggedIn;
+  const MainApp({super.key, required this.isLoggedIn});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: LoginPage(),
+      home: isLoggedIn ? const MainPage() : const LoginPage(),
     );
   }
 }
